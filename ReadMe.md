@@ -76,9 +76,9 @@ Users enters a company name (stripe)
 
 - Treg enters here..
 
-- Treg acts as a unified gateway bet our agents and external data providers.
+- Treg acts as a unified gateway between our agents and external data providers.
 
-- Without tregm we might need separate accounts, API keys and integrations for web search, website scrapping and people search.
+- Without treg, we might need separate accounts, API keys and integrations for web search, website scrapping and people search.
 
 - With treg, we can access with just one api key.
 
