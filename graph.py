@@ -113,5 +113,15 @@ def run_research(name, demo=True):
                 return finish(state,'writer', warning='Report generation or citation validation failed; inspect evidence.', report='No validated report available.')
             return finish(state, 'writer', report=report)
         
+builder = StateGraph(State)
+for key, fn in [('supervisor',supervisor),('web',web),('company',company),('people',people),('writer',writer)]:
+    builder.add_node(key, fn)
+builder.add_edge(START, 'supervisor')
+builder.add_conditional_edges('supervisor',lambda s:s['next'],{'web':'web','company':'company','people':'people','writer':'writer','end':END})
+
+for task in ('web','company','people','writer'):
+    builder.add_edge(task, 'supervisor')
+result = builder.compile().invoke({'company':name,'website':'','evidence':[],'warnings':[],'completed':[]},config={'recursion_limit':15})
+result.update(demo=demo, treg_cost_usd=treg.cost/1_000_000, calls=treg.calls, status='partial' if result['warnings'] else 'success')
     
     
