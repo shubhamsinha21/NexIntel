@@ -58,4 +58,27 @@ class Treg:
         # Routed tools have a normalized output;avoid sending raw contact data.
         return data.get('output', data) if isinstance(data, dict) else data
     
-    
+    def configured(self, kind, default_tool, default_body):
+        tool = os.getenv(f'TREG_{kind}_TOOL', default_tool)
+        method = os.getenv(f'TREG_{kind}_METHOD', 'POST').upper()
+        if method not in ('GET', 'POST'):
+            raise RuntimeError('Configure GET or POST for '+kind)
+        template = os.getenv(f'TREG_{kind}_BODY', '')
+        
+        if template:
+            def substitute(v):
+                if isinstance(v, dict):
+                    return {k: substitute(x) for k,x in v.items()}
+                if isinstance(v, list):
+                    return [substitute(x) for x in v]
+                if isinstance(v, str):
+                    for k,x in ({**default_body, 'query': default_body['q']} if kind == 'SEARCH' else {**default_body, 'domain': default_body['company_domain']} if kind == 'PEOPLE' else default_body).items():
+                        v = v.replace('{'+k+'}', str(x))
+                return v
+            
+            body = substitute(json.loads(template))
+        else:
+            body = default_body
+            return self.call(tool, body, method)
+        
+        
