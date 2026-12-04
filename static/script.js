@@ -157,3 +157,113 @@ function showResult(data) {
 }
 
 
+// ==========================================
+// Research Form Submission
+// ==========================================
+
+$('research-form').addEventListener('submit', async event => {
+
+    // Prevent the browser's default form submission behavior.
+    event.preventDefault();
+
+
+    // --------------------------------------
+    // Reset the Previous Research State
+    // --------------------------------------
+
+    // Disable the button to prevent duplicate requests.
+    $('submit').disabled = true;
+
+    // Hide previous results.
+    $('results').hidden = true;
+
+    // Clear the previous research result.
+    result = null;
+
+    // Reset the status message.
+    $('status').className = '';
+
+    $('status').textContent =
+        'Research in progress… please wait.';
+
+
+    // Reset all research-stage cards.
+    document.querySelectorAll('[data-agent]').forEach(card => {
+        card.classList.remove('done');
+
+        card.querySelector('span').textContent =
+            'Queued / running';
+    });
+
+
+    // --------------------------------------
+    // Send Research Request to FastAPI
+    // --------------------------------------
+
+    try {
+
+        // Send the company name to the backend.
+        const response = await fetch('/research', {
+            method: 'POST',
+
+            headers: {
+                'Content-Type': 'application/json'
+            },
+
+            body: JSON.stringify({
+                company_name: $('company').value.trim()
+            })
+        });
+
+
+        // Convert the backend response into JSON.
+        const data = await response.json();
+
+
+        // ----------------------------------
+        // Handle Backend Errors
+        // ----------------------------------
+
+        if (!response.ok) {
+            throw new Error(
+                typeof data.detail === 'string'
+                    ? data.detail
+                    : 'Research request failed. Check company name and server logs.'
+            );
+        }
+
+
+        // ----------------------------------
+        // Display Successful Research Results
+        // ----------------------------------
+
+        showResult(data);
+
+
+        // Update the final status message.
+        $('status').textContent = data.status === 'partial'
+            ? 'Research finished with warnings. Review the evidence below.'
+            : 'Research finished.';
+
+
+    } catch (error) {
+
+        // Display the error message.
+        $('status').className = 'error';
+
+        $('status').textContent = error.message;
+
+
+        // Mark all agent statuses as unavailable.
+        document.querySelectorAll('[data-agent] span').forEach(span => {
+            span.textContent = 'Status unavailable';
+        });
+
+    } finally {
+
+        // Re-enable the research button regardless of success or failure.
+        $('submit').disabled = false;
+    }
+});
+
+
