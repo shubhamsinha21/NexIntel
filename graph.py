@@ -75,7 +75,7 @@ class State(TypedDict, total=False):
 # 3. MAIN RESEARCH FUNCTION
 # ------------------------------------------
 
-def run_research(name, demo=True):
+def run_research(name, demo=False):
     """
     Main entry point of the Sales Research Agent.
 
