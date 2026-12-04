@@ -89,3 +89,9 @@ Users enters a company name (stripe)
 - graph.py 
 - guardrails
 - treg
+
+## Expanation of working of treg_tools.py
+
+### Execution Flow
+
+![Treg Execution Flow](docs/treg_code_execution_flow.png)
