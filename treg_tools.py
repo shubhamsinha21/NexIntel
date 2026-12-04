@@ -84,4 +84,18 @@ class Treg:
         def search(self, query):
             return self.configured('SEARCH', 'treg.web.search', {'q':query})
         
+        def scrape(self, url):
+                return self.configured('SCRAPE', 'treg.web.extract', {'url': url})
         
+        def company(self, domain):
+            
+            # Use documented web search until a dedicated enrichment endpoint is configured.
+            
+            if not os.getenv('TREG_COMPANY_TOOL'):
+                return self.search(f'site:{domain} company overview industry headquarters products')
+            return self.configured('COMPANY', '', {'domain':domain})
+        
+        def people(self, domain):
+            return self.configured('PEOPLE', 'treg.people.search', {'company_domain': domain})
+        
+
