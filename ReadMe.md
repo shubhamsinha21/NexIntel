@@ -95,3 +95,9 @@ Users enters a company name (stripe)
 ### Execution Flow
 
 ![Treg Execution Flow](docs/treg_code_execution_flow.png)
+
+## Expanation of working of treg_tools.py
+
+### Execution Flow
+
+![Treg Execution Flow](docs/graph_code_execution_flow.png)
