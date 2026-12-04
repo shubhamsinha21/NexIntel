@@ -81,4 +81,7 @@ class Treg:
             body = default_body
             return self.call(tool, body, method)
         
+        def search(self, query):
+            return self.configured('SEARCH', 'treg.web.search', {'q':query})
+        
         
