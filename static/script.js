@@ -267,3 +267,62 @@ $('research-form').addEventListener('submit', async event => {
 });
 
 
+// ==========================================
+// Download Research Report
+// ==========================================
+
+$('download').addEventListener('click', () => {
+
+    // Stop if no research result is available.
+    if (!result) return;
+
+
+    // --------------------------------------
+    // Prepare Markdown Content
+    // --------------------------------------
+
+    // Combine the research report and evidence into one Markdown file.
+    const content =
+        result.report +
+        '\n\n## Evidence\n' +
+        result.evidence
+            .map(row =>
+                `[${row.id}] ${row.source}\n${JSON.stringify(row.data, null, 2)}`
+            )
+            .join('\n\n');
+
+
+    // --------------------------------------
+    // Generate Downloadable File
+    // --------------------------------------
+
+    // Create a temporary URL for the Markdown content.
+    const url = URL.createObjectURL(
+        new Blob([content], {
+            type: 'text/markdown'
+        })
+    );
+
+
+    // Create a temporary download link.
+    const link = document.createElement('a');
+
+    link.href = url;
+    link.download = 'sales-research.md';
+
+
+    // Trigger the file download.
+    link.click();
+
+
+    // Release the temporary URL.
+    URL.revokeObjectURL(url);
+});
+
+
+// ==========================================
+// Initialize Application
+// ==========================================
+
+// Check backend availability when the page loads.
+checkHealth();
