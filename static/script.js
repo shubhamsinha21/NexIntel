@@ -38,7 +38,7 @@ async function checkHealth() {
         // Display the current application mode.
         $('mode').textContent = data.demo
             ? 'Demo mode — fictional data, no paid API calls.'
-            : 'Live mode — Treg and Groq charges may apply.';
+            : 'Live mode — Treg and GROQ charges may apply.';
 
         // Enable the research button once the backend is available.
         $('submit').disabled = false;
