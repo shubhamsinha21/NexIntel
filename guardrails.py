@@ -1,43 +1,21 @@
-
 import re
 from urllib.parse import urlsplit
 
-
 def valid_company(name):
-    if not isinstance(name, str):
-        raise ValueError("Enter a valid company name.")
-
     name = name.strip()
-
-    if not 2 <= len(name) <= 100 or not re.fullmatch(
-        r"[\w .,&'()\-+]+", name
-    ):
-        raise ValueError("Enter a company name (2-100 characters).")
-
+    if not 2 <= len(name) <=100 or not re.fullmatch(r"[\w .,&'()\-+]+", name):
+        raise ValueError('Enter a company name (2-100 characters).')
+    
     return name
-
 
 def safe_url(url):
     try:
         p = urlsplit(url)
-        host = p.hostname or ""
-
-        return (
-            p.scheme == "https"
-            and "." in host
-            and not p.username
-            and not p.password
-            and not re.fullmatch(r"[\d.]+", host)
-            and not host.endswith(
-                (".local", ".internal", ".localhost")
-            )
-            and p.port in (None, 443)
-        )
-
-    except (ValueError, TypeError, AttributeError):
+        host = p.hostname or ''
+        return p.scheme == 'https' and '.' in host and not p.username and not p.password and not re.fullmatch(r'[\d.]+', host) and not host.endswith(('.local', '.internal', '.localhost')) and p.port in (None, 443)
+    except (ValueError, TypeError):
         return False
-
-
+    
 def public_data(value):
     """Remove common contact fields before passing evidence to the model."""
 
@@ -45,17 +23,11 @@ def public_data(value):
         return {
             k: public_data(v)
             for k, v in value.items()
-            if isinstance(k, str)
-            and not any(
+            if not any(
                 s in k.lower()
                 for s in (
-                    "email",
-                    "phone",
-                    "mobile",
-                    "address",
-                    "contact",
-                    "password",
-                    "token",
+                    'email', 'phone', 'mobile',
+                    'address', 'contact', 'password', 'token'
                 )
             )
         }
@@ -65,9 +37,9 @@ def public_data(value):
 
     if isinstance(value, str):
         return re.sub(
-            r"[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}",
-            "[redacted]",
-            value,
+            r'[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}',
+            '[redacted]',
+            value
         )[:10000]
 
     return value
