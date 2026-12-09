@@ -5,97 +5,419 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
-    <title>SalesIntel AI</title>
+    <meta name="theme-color" content="#f6f8fc">
+    <title>SalesIntel AI — Intelligence Workspace</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="/static/style.css">
     <script src="/static/script.js" defer></script>
 </head>
 
 <body>
-    <header>
-        <div class="brand">
-            SalesIntel <span>AI</span>
-        </div>
 
-        <a href="/docs">API documentation ↗</a>
+    <header class="topbar">
+        <div class="header-inner">
+
+            <a href="/" class="brand">
+                <span class="brand-symbol">S<span>.</span></span>
+                <span class="brand-name">SalesIntel <b>AI</b></span>
+            </a>
+
+            <div class="header-right">
+                <div class="workspace-status">
+                    <span class="live-dot"></span>
+                    INTELLIGENCE WORKSPACE
+                </div>
+
+                <a href="/docs" class="docs-link">
+                    API documentation <span>↗</span>
+                </a>
+            </div>
+
+        </div>
     </header>
 
+
     <main>
-        <!-- Introduction -->
-        <section class="intro">
-            <p class="eyebrow">
-                SALES INTELLIGENCE / RESEARCH WORKSPACE
-            </p>
 
-            <h1>Know your next customer.</h1>
+        <!-- HERO -->
+        <section class="hero">
 
-            <p>
-                Research companies, discover decision-makers and
-                generate evidence-backed sales briefs with AI agents.
-            </p>
-        </section>
+            <div class="hero-main">
 
-        <!-- Company Research Form -->
-        <section class="panel">
-            <div id="mode" role="status" class="notice">
-                Checking backend…
-            </div>
-
-            <form id="research-form">
-                <label for="company">Company name</label>
-
-                <div class="search">
-                    <input
-                        id="company"
-                        required
-                        minlength="2"
-                        maxlength="100"
-                        placeholder="e.g. Notion"
-                        autocomplete="off"
-                    >
-
-                    <button id="submit" type="submit" disabled>
-                        Research company →
-                    </button>
+                <div class="hero-kicker">
+                    <span class="kicker-line"></span>
+                    SALES INTELLIGENCE PLATFORM
+                    <span class="kicker-divider">/</span>
+                    <span class="kicker-version">01.0</span>
                 </div>
-            </form>
 
-            <p id="status" role="status" aria-live="polite"></p>
+                <h1>
+                    Know more.
+                    <br>
+                    <span>Sell smarter.</span>
+                </h1>
+
+                <p class="hero-description">
+                    Turn a company name into meaningful business intelligence.
+                    Discover organizations, uncover decision-makers and build
+                    evidence-backed research briefs with coordinated AI agents.
+                </p>
+
+                <a href="#research" class="hero-link">
+                    Start researching
+                    <span>↓</span>
+                </a>
+
+            </div>
+
+
+            <!-- ABSTRACT INTELLIGENCE VISUAL -->
+            <div class="hero-visual" aria-hidden="true">
+
+                <div class="visual-topline">
+                    <span>INTELLIGENCE / SYSTEM</span>
+                    <span>SI—001</span>
+                </div>
+
+                <div class="visual-canvas">
+
+                    <div class="visual-grid"></div>
+
+                    <div class="visual-orbit orbit-one"></div>
+                    <div class="visual-orbit orbit-two"></div>
+                    <div class="visual-orbit orbit-three"></div>
+
+                    <div class="visual-center">
+                        <div class="center-inner">
+                            <span class="center-symbol">S</span>
+                            <span class="center-label">INSIGHT</span>
+                        </div>
+                    </div>
+
+                    <div class="visual-node node-one">
+                        <span class="node-point"></span>
+                        <span>DISCOVER</span>
+                    </div>
+
+                    <div class="visual-node node-two">
+                        <span class="node-point"></span>
+                        <span>ANALYZE</span>
+                    </div>
+
+                    <div class="visual-node node-three">
+                        <span class="node-point"></span>
+                        <span>IDENTIFY</span>
+                    </div>
+
+                    <div class="visual-node node-four">
+                        <span class="node-point"></span>
+                        <span>SYNTHESIZE</span>
+                    </div>
+
+                    <div class="visual-coordinate coordinate-one">26° 12' N</div>
+                    <div class="visual-coordinate coordinate-two">RESEARCH / 04</div>
+
+                </div>
+
+                <div class="visual-bottomline">
+                    <span>FROM DATA TO DIRECTION</span>
+                    <span class="visual-bars">
+                        <i></i><i></i><i></i><i></i><i></i>
+                    </span>
+                </div>
+
+            </div>
+
+            <div class="hero-bottom">
+                <span>01 — DISCOVER OPPORTUNITY</span>
+                <span>02 — UNDERSTAND THE BUSINESS</span>
+                <span>03 — BUILD BETTER CONTEXT</span>
+            </div>
+
         </section>
 
-        <!-- Research Stages -->
-        <section class="agents" aria-label="Research stages">
-            <div data-agent="web">
-                <small>01 / DISCOVER</small>
-                <strong>Web research</strong>
-                <span>Waiting</span>
-            </div>
 
-            <div data-agent="company">
-                <small>02 / UNDERSTAND</small>
-                <strong>Company intelligence</strong>
-                <span>Waiting</span>
-            </div>
+        <!-- RESEARCH CONSOLE -->
+        <section class="research-section" id="research">
 
-            <div data-agent="people">
-                <small>03 / IDENTIFY</small>
-                <strong>People research</strong>
-                <span>Waiting</span>
-            </div>
+            <div class="section-heading">
 
-            <div data-agent="writer">
-                <small>04 / SYNTHESIZE</small>
-                <strong>Report writer</strong>
-                <span>Waiting</span>
-            </div>
-        </section>
+                <div class="section-heading-left">
+                    <span class="section-index">01</span>
 
-        <!-- Research Results -->
-        <section id="results" hidden>
-            <div class="panel">
-                <div class="result-head">
                     <div>
-                        <p class="eyebrow">RESEARCH BRIEF</p>
+                        <span class="section-overline">THE RESEARCH CONSOLE</span>
+                        <h2>Start with a company.</h2>
+                    </div>
+                </div>
+
+                <span class="section-side-label">INPUT → INTELLIGENCE</span>
+
+            </div>
+
+
+            <div class="research-card">
+
+                <div class="research-card-top">
+
+                    <div class="research-card-title">
+                        <div class="search-icon">
+                            <svg viewBox="0 0 24 24" fill="none">
+                                <circle cx="10.8" cy="10.8" r="6.8"
+                                    stroke="currentColor" stroke-width="1.7"/>
+                                <path d="m16 16 4.5 4.5"
+                                    stroke="currentColor"
+                                    stroke-width="1.7"
+                                    stroke-linecap="round"/>
+                            </svg>
+                        </div>
+
+                        <div>
+                            <h3>Company research</h3>
+                            <p>Enter a company name to generate its intelligence brief.</p>
+                        </div>
+                    </div>
+
+                    <span class="input-tag">NEW RESEARCH</span>
+
+                </div>
+
+
+                <div id="mode" role="status" class="notice">
+                    Checking backend…
+                </div>
+
+
+                <form id="research-form">
+
+                    <label for="company">COMPANY NAME</label>
+
+                    <div class="search">
+
+                        <div class="input-wrap">
+                            <span class="input-prefix">↳</span>
+
+                            <input
+                                id="company"
+                                required
+                                minlength="2"
+                                maxlength="100"
+                                placeholder="e.g. Notion"
+                                autocomplete="off"
+                            >
+                        </div>
+
+                        <button id="submit" type="submit" disabled>
+                            <span>Research company</span>
+                            <span class="button-arrow">↗</span>
+                        </button>
+
+                    </div>
+
+                    <div class="research-card-footer">
+                        <span>
+                            <span class="footer-lock">✳</span>
+                            Research powered by coordinated AI agents
+                        </span>
+
+                        <span>NO MANUAL RESEARCH REQUIRED</span>
+                    </div>
+
+                </form>
+
+                <p id="status" role="status" aria-live="polite"></p>
+
+            </div>
+
+        </section>
+
+
+        <!-- WORKFLOW -->
+        <section class="workflow-section">
+
+            <div class="section-heading">
+
+                <div class="section-heading-left">
+                    <span class="section-index">02</span>
+
+                    <div>
+                        <span class="section-overline">BEHIND THE INTELLIGENCE</span>
+                        <h2>Four agents. One clear picture.</h2>
+                    </div>
+                </div>
+
+                <span class="section-side-label">THE PROCESS / 4 STAGES</span>
+
+            </div>
+
+
+            <div class="workflow-intro">
+                <p>
+                    Every research request moves through a coordinated workflow.
+                    Each agent has a specific responsibility.
+                </p>
+            </div>
+
+
+            <div class="agents" aria-label="Research stages">
+
+                <div data-agent="web" class="agent-card">
+
+                    <div class="agent-card-head">
+                        <span class="agent-number">01</span>
+                        <span class="agent-symbol">
+                            <svg viewBox="0 0 24 24" fill="none">
+                                <circle cx="10.8" cy="10.8" r="6.8"
+                                    stroke="currentColor" stroke-width="1.6"/>
+                                <path d="m16 16 4.5 4.5"
+                                    stroke="currentColor"
+                                    stroke-width="1.6"
+                                    stroke-linecap="round"/>
+                            </svg>
+                        </span>
+                    </div>
+
+                    <small>DISCOVER</small>
+                    <strong>Web research</strong>
+
+                    <p>
+                        Search the public web for relevant company information
+                        and credible sources.
+                    </p>
+
+                    <div class="agent-status">
+                        <span>Waiting</span>
+                    </div>
+
+                </div>
+
+
+                <div data-agent="company" class="agent-card">
+
+                    <div class="agent-card-head">
+                        <span class="agent-number">02</span>
+                        <span class="agent-symbol">
+                            <svg viewBox="0 0 24 24" fill="none">
+                                <rect x="4" y="5" width="16" height="15"
+                                    rx="2" stroke="currentColor" stroke-width="1.6"/>
+                                <path d="M9 5V3h6v2M8 10h8M8 14h5"
+                                    stroke="currentColor"
+                                    stroke-width="1.6"
+                                    stroke-linecap="round"/>
+                            </svg>
+                        </span>
+                    </div>
+
+                    <small>UNDERSTAND</small>
+                    <strong>Company intelligence</strong>
+
+                    <p>
+                        Explore the business profile, operations
+                        and relevant company details.
+                    </p>
+
+                    <div class="agent-status">
+                        <span>Waiting</span>
+                    </div>
+
+                </div>
+
+
+                <div data-agent="people" class="agent-card">
+
+                    <div class="agent-card-head">
+                        <span class="agent-number">03</span>
+                        <span class="agent-symbol">
+                            <svg viewBox="0 0 24 24" fill="none">
+                                <circle cx="12" cy="8" r="3.2"
+                                    stroke="currentColor" stroke-width="1.6"/>
+                                <path d="M5.5 20c.4-3.5 2.6-5.3 6.5-5.3s6.1 1.8 6.5 5.3"
+                                    stroke="currentColor"
+                                    stroke-width="1.6"
+                                    stroke-linecap="round"/>
+                            </svg>
+                        </span>
+                    </div>
+
+                    <small>IDENTIFY</small>
+                    <strong>People research</strong>
+
+                    <p>
+                        Find relevant professionals and potential
+                        decision-makers.
+                    </p>
+
+                    <div class="agent-status">
+                        <span>Waiting</span>
+                    </div>
+
+                </div>
+
+
+                <div data-agent="writer" class="agent-card">
+
+                    <div class="agent-card-head">
+                        <span class="agent-number">04</span>
+                        <span class="agent-symbol">
+                            <svg viewBox="0 0 24 24" fill="none">
+                                <path d="M7 3.8h7l5 5V20H7a2 2 0 0 1-2-2V5.8a2 2 0 0 1 2-2Z"
+                                    stroke="currentColor" stroke-width="1.6"/>
+                                <path d="M14 4v5h5M9 13h6M9 16.5h6"
+                                    stroke="currentColor"
+                                    stroke-width="1.6"
+                                    stroke-linecap="round"/>
+                            </svg>
+                        </span>
+                    </div>
+
+                    <small>SYNTHESIZE</small>
+                    <strong>Report writer</strong>
+
+                    <p>
+                        Transform the findings into a structured,
+                        evidence-backed research brief.
+                    </p>
+
+                    <div class="agent-status">
+                        <span>Waiting</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- RESULTS -->
+        <section id="results" hidden>
+
+            <div class="section-heading results-section-heading">
+
+                <div class="section-heading-left">
+                    <span class="section-index">03</span>
+
+                    <div>
+                        <span class="section-overline">YOUR RESEARCH OUTPUT</span>
+                        <h2>Intelligence, delivered.</h2>
+                    </div>
+                </div>
+
+                <span class="section-side-label">RESEARCH / COMPLETE</span>
+
+            </div>
+
+
+            <div class="panel report-panel">
+
+                <div class="result-head">
+
+                    <div class="report-title-area">
+                        <span class="report-overline">SALESINTEL AI / RESEARCH BRIEF</span>
                         <h2 id="result-title"></h2>
                         <p id="cost"></p>
                     </div>
@@ -105,32 +427,78 @@
                         type="button"
                         class="secondary"
                     >
-                        Download report ↓
+                        <span>↓</span> Download report
                     </button>
+
                 </div>
 
                 <div id="warnings"></div>
 
                 <article id="report"></article>
+
+                <div class="report-endmark">
+                    <span>END OF RESEARCH BRIEF</span>
+                    <span>SALESINTEL AI</span>
+                </div>
+
             </div>
 
-            <!-- Evidence and Sources -->
-            <section class="panel">
-                <h2>Evidence &amp; sources</h2>
+
+            <!-- EVIDENCE AND SOURCES -->
+            <section class="panel evidence-panel">
+
+                <div class="panel-heading">
+                    <div>
+                        <span class="section-overline">VERIFIABLE INFORMATION</span>
+                        <h2>Evidence &amp; sources</h2>
+                    </div>
+
+                    <span class="panel-index">01 / SOURCES</span>
+                </div>
+
                 <div id="evidence"></div>
+
             </section>
 
-            <!-- API Call Log -->
-            <details class="panel">
-                <summary>Treg API call log</summary>
+
+            <!-- API CALL LOG -->
+            <details class="panel api-panel">
+
+                <summary>
+                    <span class="api-summary-title">Technical activity</span>
+                    <span class="api-summary-description">Treg API call log</span>
+                    <span class="api-expand">+</span>
+                </summary>
+
                 <pre id="calls"></pre>
+
             </details>
+
         </section>
 
-        <!-- Footer -->
+
+        <!-- FOOTER -->
         <footer>
-            Powered by Treg · LangGraph · FastAPI
+
+            <div class="footer-top">
+
+                <a href="/" class="brand">
+                    <span class="brand-symbol">S<span>.</span></span>
+                    <span class="brand-name">SalesIntel <b>AI</b></span>
+                </a>
+
+                <p>Clarity before the conversation.</p>
+
+            </div>
+
+            <div class="footer-bottom">
+                <span>POWERED BY TREG · LANGGRAPH · FASTAPI</span>
+                <span>BUILT FOR BETTER BUSINESS INTELLIGENCE</span>
+            </div>
+
         </footer>
+
     </main>
+
 </body>
 </html>

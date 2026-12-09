@@ -1,3 +1,4 @@
+
 import os
 from pathlib import Path
 
@@ -16,7 +17,9 @@ from graph import run_research
 
 app = FastAPI(title="SalesIntelligenceAI")
 
+# Serve static files (CSS, JavaScript, images).
 app.mount("/static", StaticFiles(directory=BASE / "static"), name="static")
+
 templates = Jinja2Templates(directory=BASE / "templates")
 
 
