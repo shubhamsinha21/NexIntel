@@ -16,7 +16,9 @@ Built with **Python, FastAPI, LangGraph, and Treg**, the project demonstrates ag
 
 **Application UI**
 
-`Coming soon — NexIntel interface preview`
+![NexIntel UI](static/images/img-1.png)
+
+![NexIntel UI](static/images/img-2.png)
 
 <!-- Add demo video link here when ready -->
 
