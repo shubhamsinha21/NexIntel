@@ -380,20 +380,32 @@ def run_research(name, demo=False):
                 )
 
 
-        except Exception as exc:
+        # except Exception as exc:
 
-            # Handle failures without stopping the entire graph.
-            #
-            # RuntimeError messages are included in the warning.
-            # Other exception details are hidden behind a generic message.
-            warnings.append(
-                f'Web research incomplete: {type(exc).__name__}: '
-                + (
-                    str(exc)
-                    if isinstance(exc, RuntimeError)
-                    else 'check configuration'
-                )
+        #     # Handle failures without stopping the entire graph.
+        #     #
+        #     # RuntimeError messages are included in the warning.
+        #     # Other exception details are hidden behind a generic message.
+        #     warnings.append(
+        #         f'Web research incomplete: {type(exc).__name__}: '
+        #         + (
+        #             str(exc)
+        #             if isinstance(exc, RuntimeError)
+        #             else 'check configuration'
+        #         )
+        #     )
+        
+        except Exception as exc:
+            import traceback
+
+            traceback.print_exc()
+
+            warning = (
+                f"Web research incomplete: "
+                f"{type(exc).__name__}: {str(exc)}"
             )
+
+            print(warning)
 
 
         # Return updated state to LangGraph.
