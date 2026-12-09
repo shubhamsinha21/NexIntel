@@ -149,7 +149,6 @@ NexIntel/
 └── README.md
 ```
 
-*Additional diagnostic or configuration files may be present depending on the project revision.*
 
 ---
 
@@ -225,15 +224,6 @@ Open the application:
 
 ---
 
-## Demo Mode vs Live Mode
-
-### Demo Mode
-
-Start with demo mode to explore the interface and understand the research workflow without making live provider calls.
-
-- No live research provider calls are required.
-- The application uses explicitly fictional demonstration data.
-- Demo output must not be treated as evidence about the company entered.
 
 ### Live Research Mode
 
@@ -284,22 +274,6 @@ The application surfaces available evidence and sources, while leaving room for 
 
 ---
 
-## Current Limitations
-
-NexIntel is a portfolio-stage engineering project, not a production-ready sales platform.
-
-- The supervisor uses deterministic routing rather than LLM-driven planning.
-- Company selection is evidence-assisted and does not guarantee correct entity identification.
-- Citation validation checks identifiers, not whether a source fully supports every generated claim.
-- Some company and people providers may not return source URLs.
-- Contact-data filtering is best effort.
-- Demo data is fictional and is not evidence about a searched company.
-- Live provider contracts and end-to-end behavior require validation against the configured API catalog.
-- Automatic retry after a timeout is not implemented.
-- Provider timeouts may result in uncertain API charges.
-- Authentication and rate limiting are not included. Do not expose the local application publicly without appropriate security controls.
-
----
 
 ## Learning Outcomes
 
@@ -317,25 +291,12 @@ This project demonstrates practical engineering work across several areas:
 
 ---
 
-## Future Improvements
-
-- Add a complete recorded working demonstration.
-- Add application screenshots and workflow visualizations.
-- Improve source validation and evidence-to-claim verification.
-- Add stronger handling for API timeouts and provider failures.
-- Introduce authentication and rate limiting before any public deployment.
-- Improve company identity resolution and research coverage.
-- Expand automated testing for individual agents and end-to-end workflows.
-
----
 
 ## Author
 
 **Shubham Sinha**
 
 AI Engineering | Python | LLM Applications | Agentic AI
-
-[LinkedIn](<YOUR_LINKEDIN_URL>) · [GitHub](<YOUR_GITHUB_PROFILE_URL>)
 
 ---
 
