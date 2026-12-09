@@ -303,3 +303,4 @@ AI Engineering | Python | LLM Applications | Agentic AI
 ---
 
 *Built as an independent AI engineering portfolio project to explore practical applications of agent orchestration, external research tools, and evidence-aware business intelligence.*
+
