@@ -108,7 +108,8 @@ def run_research(name, demo=False):
     temperature=0,
     api_key=os.getenv("GROQ_API_KEY"),
     timeout=45,
-    max_retries=0
+    max_retries=0,
+    max_tokens=450
 )
 
 
