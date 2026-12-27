@@ -20,7 +20,7 @@ Built with **Python, FastAPI, LangGraph, and Treg**, the project demonstrates ag
 
 ![NexIntel UI](static/images/img-2.png)
 
-![NexIntel UI](docs/images/architecture.png)
+![NexIntel UI](docs/architecture.png)
 
 <!-- Add demo video link here when ready -->
 
